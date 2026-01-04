@@ -1,7 +1,7 @@
 CXX=c++ -c
 CXXFLAGS=-O3 -std=c++11
 LINK=c++
-LINKFLAGS=-lm -lSDL2 -lSDL2main -lGLEW 
+LINKFLAGS=-lm -lSDL2 -lSDL2main -lGLEW
 
 UNAME := $(shell uname)
 
@@ -10,7 +10,8 @@ LINKFLAGS += -lGL
 endif
 
 ifeq ($(UNAME), Darwin)
-LINKFLAGS += -framework OpenGL 
+INCLUDES += -I/opt/homebrew/include
+LINKFLAGS += -L/opt/homebrew/lib -framework OpenGL
 endif
 
 EXE=NonEuclidean
@@ -38,4 +39,4 @@ ${EXE}: ${OBJS}
 	${LINK} $^ ${LINKFLAGS} -o ${EXE}
 
 %.o : %.cpp ${HEADERS}
-	${CXX} ${CXXFLAGS} $*.cpp -o $*.o
+	${CXX} ${CXXFLAGS} ${INCLUDES} $*.cpp -o $*.o
